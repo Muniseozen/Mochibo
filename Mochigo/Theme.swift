@@ -1,14 +1,6 @@
-//
-//  Theme.swift
-//  Mochigo
-//
-//  Created by Munise Ozen on 2026/03/19.
-//
-
 import SwiftUI
 
 enum MochiTheme {
-    // All colors loaded from Assets.xcassets
     static let primary = Color("Primary")
     static let primaryDark = Color("PrimaryDark")
     static let primaryLight = Color("PrimaryLight")
@@ -19,7 +11,6 @@ enum MochiTheme {
     static let mochiBody = Color("MochiBody")
     static let mochiCheek = Color("MochiCheek")
 
-    // Gradient for header
     static let headerGradient = LinearGradient(
         colors: [primaryDark, primary, primaryLight],
         startPoint: .topLeading,

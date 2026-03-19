@@ -1,13 +1,6 @@
-//
-//  ContentView.swift
-//  Mochigo
-//
-//  Created by Munise Ozen on 2026/03/19.
-//
-
 import SwiftUI
 
-enum AuthMode: CaseIterable {
+enum AuthMode {
     case signUp, signIn, recovery
 }
 
@@ -23,213 +16,148 @@ struct ContentView: View {
 
     private var expression: MochiCharacter.MochiExpression {
         switch mode {
-        case .signUp: return .happy
-        case .signIn: return .excited
-        case .recovery: return .thinking
+        case .signUp: .happy
+        case .signIn: .excited
+        case .recovery: .thinking
         }
     }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                AuthHeaderView(
-                    expression: expression,
-                    language: $language,
-                    subtitle: l.subtitle
-                )
+                AuthHeaderView(expression: expression, language: $language, subtitle: l.subtitle)
 
-                // Animated form content
                 VStack(spacing: 24) {
-                    // Title
-                    Group {
-                        switch mode {
-                        case .signUp:
-                            EmptyView()
-                        case .signIn:
-                            Text(l.welcomeBack)
-                                .font(.system(size: 26, weight: .bold, design: .rounded))
-                                .foregroundColor(MochiTheme.textPrimary)
-                        case .recovery:
-                            VStack(spacing: 8) {
-                                Text(l.passwordRecovery)
-                                    .font(.system(size: 26, weight: .bold, design: .rounded))
-                                    .foregroundColor(MochiTheme.textPrimary)
-                                Text(l.recoveryDescription)
-                                    .font(.system(size: 15, design: .rounded))
-                                    .foregroundColor(MochiTheme.textSecondary)
-                                    .multilineTextAlignment(.center)
-                            }
-                        }
-                    }
-                    .transition(.opacity.combined(with: .offset(y: 8)))
-
+                    title
                     formFields
-                        .transition(.opacity.combined(with: .offset(y: 8)))
-
                     actionButton
-                        .transition(.opacity)
-
                     footerLinks
-                        .transition(.opacity)
                 }
                 .padding(.horizontal, 24)
                 .padding(.top, 16)
                 .padding(.bottom, 40)
-                .animation(.spring(response: 0.45, dampingFraction: 0.85), value: mode)
-                .animation(.easeInOut(duration: 0.3), value: language)
+                .animation(.spring(response: 0.44, dampingFraction: 0.84), value: mode)
+                .animation(.easeInOut(duration: 0.28), value: language)
             }
         }
         .background(MochiTheme.background)
         .ignoresSafeArea(edges: .top)
     }
 
-    // MARK: - Form Fields
+    // MARK: - Title
+
+    @ViewBuilder
+    private var title: some View {
+        switch mode {
+        case .signUp:
+            EmptyView()
+        case .signIn:
+            Text(l.welcomeBack)
+                .font(.system(size: 24, weight: .bold, design: .rounded))
+                .foregroundColor(MochiTheme.textPrimary)
+        case .recovery:
+            VStack(spacing: 8) {
+                Text(l.passwordRecovery)
+                    .font(.system(size: 24, weight: .bold, design: .rounded))
+                    .foregroundColor(MochiTheme.textPrimary)
+                Text(l.recoveryDescription)
+                    .font(.system(size: 14, design: .rounded))
+                    .foregroundColor(MochiTheme.textSecondary)
+                    .multilineTextAlignment(.center)
+            }
+        }
+    }
+
+    // MARK: - Fields
 
     @ViewBuilder
     private var formFields: some View {
         switch mode {
         case .signUp:
             VStack(spacing: 16) {
-                fieldLabel(l.email) {
-                    MochiTextField(placeholder: "you@example.com", text: $email, icon: "envelope")
-                }
-                fieldLabel(l.password) {
-                    MochiTextField(placeholder: "••••••••", text: $password, isSecure: true, icon: "lock")
-                }
-                fieldLabel(l.confirmPassword) {
-                    MochiTextField(placeholder: "••••••••", text: $confirmPassword, isSecure: true, icon: "lock")
-                }
+                field(l.email) { MochiTextField(placeholder: "you@example.com", text: $email, icon: "envelope") }
+                field(l.password) { MochiTextField(placeholder: "••••••••", text: $password, isSecure: true, icon: "lock") }
+                field(l.confirmPassword) { MochiTextField(placeholder: "••••••••", text: $confirmPassword, isSecure: true, icon: "lock") }
             }
-
         case .signIn:
             VStack(spacing: 16) {
-                fieldLabel(l.email) {
-                    MochiTextField(placeholder: "you@example.com", text: $email, icon: "envelope")
-                }
-                fieldLabel(l.password) {
-                    MochiTextField(placeholder: "••••••••", text: $password, isSecure: true, icon: "lock")
-                }
+                field(l.email) { MochiTextField(placeholder: "you@example.com", text: $email, icon: "envelope") }
+                field(l.password) { MochiTextField(placeholder: "••••••••", text: $password, isSecure: true, icon: "lock") }
             }
-
         case .recovery:
             if recoverySubmitted {
                 VStack(spacing: 16) {
                     Image(systemName: "envelope.badge.shield.half.filled")
-                        .font(.system(size: 48))
-                        .foregroundColor(MochiTheme.primary)
-
+                        .font(.system(size: 48)).foregroundColor(MochiTheme.primary)
                     Text(l.checkEmail)
-                        .font(.system(size: 20, weight: .semibold, design: .rounded))
-                        .foregroundColor(MochiTheme.textPrimary)
-
+                        .font(.system(size: 20, weight: .semibold, design: .rounded)).foregroundColor(MochiTheme.textPrimary)
                     Text(l.recoverySentTo(email))
-                        .font(.system(size: 14, design: .rounded))
-                        .foregroundColor(MochiTheme.textSecondary)
-                        .multilineTextAlignment(.center)
+                        .font(.system(size: 14, design: .rounded)).foregroundColor(MochiTheme.textSecondary).multilineTextAlignment(.center)
                 }
-                .padding(.vertical, 8)
             } else {
-                fieldLabel(l.email) {
-                    MochiTextField(placeholder: "you@example.com", text: $email, icon: "envelope")
-                }
+                field(l.email) { MochiTextField(placeholder: "you@example.com", text: $email, icon: "envelope") }
             }
         }
     }
 
-    // MARK: - Action Button
+    // MARK: - Button
 
     @ViewBuilder
     private var actionButton: some View {
         switch mode {
         case .signUp:
-            VStack(spacing: 16) {
-                MochiButton(title: l.signUp) {
-                    // ここに処理
-                }
-            }
-
+            MochiButton(title: l.signUp) { }
         case .signIn:
             VStack(spacing: 16) {
                 MochiButton(title: l.signIn) { }
-                Button(l.forgotPassword) {
-                    switchMode(to: .recovery)
-                }
-                .font(.system(size: 14, design: .rounded))
-                .foregroundColor(MochiTheme.textSecondary)
+                Button(l.forgotPassword) { switchMode(to: .recovery) }
+                    .font(.system(size: 14, design: .rounded)).foregroundColor(MochiTheme.textSecondary)
             }
-
         case .recovery:
             if recoverySubmitted {
-                MochiButton(title: l.backToSignIn) {
-                    recoverySubmitted = false
-                    switchMode(to: .signIn)
-                }
+                MochiButton(title: l.backToSignIn) { recoverySubmitted = false; switchMode(to: .signIn) }
             } else {
-                MochiButton(title: l.recover) {
-                    withAnimation(.spring(response: 0.4)) {
-                        recoverySubmitted = true
-                    }
-                }
+                MochiButton(title: l.recover) { withAnimation(.spring(response: 0.4)) { recoverySubmitted = true } }
             }
         }
     }
 
-    // MARK: - Footer Links
+    // MARK: - Footer
 
     @ViewBuilder
     private var footerLinks: some View {
         switch mode {
         case .signUp:
-            HStack(spacing: 4) {
-                Text(l.alreadyHaveAccount)
-                    .font(.system(size: 14, design: .rounded))
-                    .foregroundColor(MochiTheme.textSecondary)
-                Button(l.signIn) { switchMode(to: .signIn) }
-                    .font(.system(size: 14, weight: .semibold, design: .rounded))
-                    .foregroundColor(MochiTheme.primary)
-            }
-
+            linkRow(l.alreadyHaveAccount, action: l.signIn) { switchMode(to: .signIn) }
         case .signIn:
-            HStack(spacing: 4) {
-                Text(l.dontHaveAccount)
-                    .font(.system(size: 14, design: .rounded))
-                    .foregroundColor(MochiTheme.textSecondary)
-                Button(l.signUp) { switchMode(to: .signUp) }
-                    .font(.system(size: 14, weight: .semibold, design: .rounded))
-                    .foregroundColor(MochiTheme.primary)
-            }
-
+            linkRow(l.dontHaveAccount, action: l.signUp) { switchMode(to: .signUp) }
         case .recovery:
-            HStack(spacing: 4) {
-                Text(l.rememberPassword)
-                    .font(.system(size: 14, design: .rounded))
-                    .foregroundColor(MochiTheme.textSecondary)
-                Button(l.signIn) { switchMode(to: .signIn) }
-                    .font(.system(size: 14, weight: .semibold, design: .rounded))
-                    .foregroundColor(MochiTheme.primary)
-            }
+            linkRow(l.rememberPassword, action: l.signIn) { switchMode(to: .signIn) }
         }
     }
 
     // MARK: - Helpers
 
-    private func fieldLabel<Content: View>(_ label: String, @ViewBuilder content: () -> Content) -> some View {
+    private func field<C: View>(_ label: String, @ViewBuilder content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(label)
-                .font(.system(size: 14, weight: .medium, design: .rounded))
-                .foregroundColor(MochiTheme.textSecondary)
+            Text(label).font(.system(size: 14, weight: .medium, design: .rounded)).foregroundColor(MochiTheme.textSecondary)
             content()
         }
     }
 
+    private func linkRow(_ text: String, action label: String, _ action: @escaping () -> Void) -> some View {
+        HStack(spacing: 4) {
+            Text(text).font(.system(size: 14, design: .rounded)).foregroundColor(MochiTheme.textSecondary)
+            Button(label, action: action).font(.system(size: 14, weight: .semibold, design: .rounded)).foregroundColor(MochiTheme.primary)
+        }
+    }
+
     private func switchMode(to newMode: AuthMode) {
-        withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
+        withAnimation(.spring(response: 0.44, dampingFraction: 0.84)) {
             mode = newMode
             recoverySubmitted = false
         }
     }
 }
 
-#Preview {
-    ContentView()
-}
+#Preview { ContentView() }
