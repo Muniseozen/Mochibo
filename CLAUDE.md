@@ -1,12 +1,12 @@
-# Mochigo - プロジェクトルール
+# Mochibo - プロジェクトルール
 
-言語学習アプリ「Mochigo」（餅＋語）の開発ガイドライン。
+言語学習アプリ「Mochibo」（餅＋語）の開発ガイドライン。
 
 ## プロジェクト構成
 
 ```
-Mochigo/
-├── MochigoApp.swift          # @main エントリーポイント
+Mochibo/
+├── MochiboApp.swift          # @main エントリーポイント
 ├── ContentView.swift          # メインビュー（画面ルーティング）
 ├── Theme.swift                # カラーテーマ（Assets参照）
 ├── Localization.swift         # 多言語対応（日本語/English/Türkçe）
@@ -143,6 +143,6 @@ Text(l.signUp)  // 現在の言語で表示
 ## ビルド
 
 ```bash
-xcodebuild -project Mochigo.xcodeproj -scheme Mochigo \
+xcodebuild -project Mochibo.xcodeproj -scheme Mochibo \
   -destination 'platform=iOS Simulator,id=7EBCC9CD-0D72-4EB6-BEAC-9CE74981C60D' build
 ```
