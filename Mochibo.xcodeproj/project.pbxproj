@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		7975A9032F70E497001EC5B4 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 7975A9022F70E497001EC5B4 /* FirebaseAuth */; };
+		7975A9052F70E497001EC5B4 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 7975A9042F70E497001EC5B4 /* FirebaseFirestore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		7975A5E72F6BE5EB001EC5B4 /* Mochibo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mochibo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +28,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7975A9032F70E497001EC5B4 /* FirebaseAuth in Frameworks */,
+				7975A9052F70E497001EC5B4 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +72,8 @@
 			);
 			name = Mochibo;
 			packageProductDependencies = (
+				7975A9022F70E497001EC5B4 /* FirebaseAuth */,
+				7975A9042F70E497001EC5B4 /* FirebaseFirestore */,
 			);
 			productName = Mochibo;
 			productReference = 7975A5E72F6BE5EB001EC5B4 /* Mochibo.app */;
@@ -94,6 +103,9 @@
 			);
 			mainGroup = 7975A5DE2F6BE5EB001EC5B4;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7975A9012F70E497001EC5B4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 7975A5E82F6BE5EB001EC5B4 /* Products */;
 			projectDirPath = "";
@@ -326,6 +338,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7975A9012F70E497001EC5B4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7975A9022F70E497001EC5B4 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7975A9012F70E497001EC5B4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		7975A9042F70E497001EC5B4 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7975A9012F70E497001EC5B4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 7975A5DF2F6BE5EB001EC5B4 /* Project object */;
 }
